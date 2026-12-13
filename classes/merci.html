@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ta réservation · AI Builders Classes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1546C8">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/classes/classes.css">
+</head>
+<body>
+<header class="barre">
+  <div class="cadre barre-dedans">
+    <a class="logo" href="/classes"><span class="logo-pastille" aria-hidden="true">AI</span><span>AI Builders <b>Classes</b></span></a>
+  </div>
+</header>
+<main class="merci">
+  <div class="merci-carte" id="carte" aria-live="polite">
+    <div class="merci-icone attente"><div class="tourne" aria-hidden="true"></div></div>
+    <h1>On vérifie ton paiement…</h1>
+    <p>Ça prend quelques secondes.</p>
+  </div>
+</main>
+<script>
+(function () {
+  const carte = document.getElementById('carte');
+  const id = new URLSearchParams(location.search).get('r') || '';
+  const fcfa = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const coche = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4L19 7"/></svg>';
+  let essais = 0;
+  function afficher(r) {
+    if (r.statut === 'payee') {
+      try { localStorage.removeItem('aibc-choix'); } catch {}
+      carte.innerHTML = `<div class="merci-icone">${coche}</div>
+        <h1>C’est validé, ${esc(r.prenom)} !</h1>
+        <p>Ta place est réservée. Tu viens de recevoir un email de confirmation à <b>${esc(r.email)}</b>.</p>
+        <div class="merci-cours">${r.cours.map((c) => `<div class="puce-cours"><span class="code">${esc(c.code)}</span><span>${esc(c.titre)}<small>${esc(c.jour)} · ${esc(c.dates)}</small></span></div>`).join('')}</div>
+        <p>Rendez-vous à la <b>rentrée, le ${esc(r.rentree)}</b>. Samuel te contacte sur WhatsApp avant le début des cours.</p>
+        <p><a class="btn btn-contour" href="/classes">Revenir au programme</a></p>`;
+    } else if (r.statut === 'en_attente' && essais < 12) {
+      essais++; setTimeout(lire, 5000);
+      if (essais === 3) carte.querySelector('p').textContent = 'GeniusPay confirme encore ton paiement. Garde cette page ouverte, ça arrive.';
+    } else if (r.statut === 'en_attente') {
+      carte.innerHTML = `<div class="merci-icone attente"><div class="tourne" aria-hidden="true"></div></div>
+        <h1>Ton paiement est en cours</h1>
+        <p>GeniusPay ne l’a pas encore confirmé. Dès qu’il arrive, tu reçois ton email de confirmation : tu n’as rien à refaire.</p>
+        <p>Une question ? <a href="https://wa.me/2250596860943">Écris à Samuel sur WhatsApp</a>.</p>`;
+    } else {
+      carte.innerHTML = `<div class="merci-icone souci"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg></div>
+        <h1>Le paiement n’est pas passé</h1>
+        <p>Aucun montant n’a été pris. Tes cours sont toujours choisis : tu peux réessayer.</p>
+        <p><a class="btn btn-plein" href="/classes#reserver">Réessayer</a></p>`;
+    }
+  }
+  function lire() {
+    fetch('/classes/api/reservation/' + encodeURIComponent(id))
+      .then((r) => r.ok ? r.json() : Promise.reject())
+      .then(afficher)
+      .catch(() => afficher({ statut: id ? 'en_attente' : 'echec' }));
+  }
+  if (!id) afficher({ statut: 'echec' }); else lire();
+})();
+</script>
+</body>
+</html>

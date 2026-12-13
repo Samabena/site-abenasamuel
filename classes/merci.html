@@ -39,6 +39,7 @@
         <p>Ta place est réservée. Tu viens de recevoir un email de confirmation à <b>${esc(r.email)}</b>.</p>
         <div class="merci-cours">${r.cours.map((c) => `<div class="puce-cours"><span class="code">${esc(c.code)}</span><span>${esc(c.titre)}<small>${esc(c.jour)} · ${esc(c.dates)}</small></span></div>`).join('')}</div>
         <p>Rendez-vous à la <b>rentrée, le ${esc(r.rentree)}</b>. Samuel te contacte sur WhatsApp avant le début des cours.</p>
+        <p>Le <b>couloir ouvert</b> t’est offert en plus : chaque samedi à 15h, IA responsable, gouvernance et nouveautés de l’IA.</p>
         <p><a class="btn btn-contour" href="/classes">Revenir au programme</a></p>`;
     } else if (r.statut === 'en_attente' && essais < 12) {
       essais++; setTimeout(lire, 5000);

@@ -61,5 +61,16 @@ window.CLASSES = {
         ['CLOUD', 'Cloud et infrastructure', 'Mettre ton application en ligne pour qu’elle tienne quand les clients arrivent.', 'Tu sauras héberger, faire grandir et protéger ton système, sans facture surprise.'],
       ],
     },
+    {
+      id: 'ouvert', nom: 'Couloir ouvert', jour: 'Samedi', heure: '15h00 · 16h30', ouvert: true,
+      epreuve: 'aucune, c’est le couloir de tout le monde', icone: 'ouvert',
+      accroche: 'Ce qui bouge dans l’IA, chaque samedi. Le programme suit l’actualité, et l’IA responsable revient chaque mois.',
+      cours: [
+        ['RESP', 'IA responsable', 'Ce qu’il faut faire et ne pas faire : données personnelles, biais, droits d’auteur, deepfakes, dire quand c’est l’IA.', 'Tu utiliseras l’IA sans mettre en danger tes clients ni ta réputation.', '1er samedi de chaque cours'],
+        ['VEILLE', 'Ce qui vient de sortir', 'Les nouveaux modèles, les nouveaux agents, les outils annoncés ce mois-ci, et ce qui a vraiment changé.', 'Tu sauras ce qui compte, sans courir après chaque annonce.', '2e samedi de chaque cours'],
+        ['GOUV', 'Gouvernance de l’IA', 'Les règles de l’IA dans une entreprise : charte d’usage, qui a droit à quoi, ce que disent l’ARTCI et les lois étrangères.', 'Tu sauras écrire la politique IA de ton équipe ou de ton entreprise.', '3e samedi de chaque cours'],
+        ['OUTIL', 'L’outil à essayer', 'Atelier en direct : on prend en main ensemble un outil ou un agent qui vient de sortir.', 'Tu sauras s’il vaut la peine pour toi, parce que tu l’auras essayé.', '4e samedi de chaque cours'],
+      ],
+    },
   ],
 };

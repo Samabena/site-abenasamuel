@@ -7,7 +7,7 @@
   const fcfa = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F';
 
   const tous = {};
-  C.couloirs.forEach((co) => co.cours.forEach(([code, titre], i) => { tous[code] = { code, titre, couloir: co, bloc: C.blocs[i] }; }));
+  C.couloirs.filter((co) => !co.ouvert).forEach((co) => co.cours.forEach(([code, titre], i) => { tous[code] = { code, titre, couloir: co, bloc: C.blocs[i] }; }));
 
   let choix = [];
   try { choix = JSON.parse(localStorage.getItem(CLE) || '[]').filter((c) => tous[c]); } catch { choix = []; }
@@ -28,7 +28,7 @@
     onglets.innerHTML = C.couloirs.map((co) => {
       const n = co.cours.filter(([c]) => choix.includes(c)).length;
       return `<button class="onglet" role="tab" aria-selected="${co.id === actif}" aria-controls="couloir" data-id="${co.id}">
-        <small>${co.jour} · ${co.heure.split(' · ')[0]}</small><strong>${co.nom}</strong>${n ? `<span class="compteur">${n} choisi${n > 1 ? 's' : ''}</span>` : ''}</button>`;
+        <small>${co.jour} · ${co.heure.split(' · ')[0]}</small><strong>${co.nom}</strong>${co.ouvert ? '<span class="compteur">Inclus pour tous</span>' : ''}${n ? `<span class="compteur">${n} choisi${n > 1 ? 's' : ''}</span>` : ''}</button>`;
     }).join('');
   }
   onglets.addEventListener('click', (e) => {
@@ -45,6 +45,7 @@
 
   function dessinerCouloir() {
     const co = C.couloirs.find((c) => c.id === actif);
+    if (co.ouvert) return dessinerOuvert(co);
     $('#couloir').innerHTML = `
       <div class="couloir-tete">
         <div><h3>${co.nom}</h3><p>${co.accroche}</p></div>
@@ -62,6 +63,24 @@
           </label>
         </div>`).join('')}
       </div>`;
+  }
+  function dessinerOuvert(co) {
+    $('#couloir').innerHTML = `
+      <div class="couloir-tete">
+        <div><h3>${co.nom}</h3><p>${co.accroche}</p></div>
+        <p><span class="creneau">${co.jour}, ${co.heure.replace(' · ', ' à ')}</span> · Inclus pour tous les inscrits</p>
+      </div>
+      <div class="cours-grille grille-ouverte">${co.cours.map(([code, titre, quoi, gain, quand]) => `
+        <div class="carte-cours carte-ouverte">
+          <div class="carte-corps">
+            <span class="cours-haut"><span class="code">${code}</span><span class="dates">${quand}</span></span>
+            <h3>${titre}</h3>
+            <p>${quoi}</p>
+            <p class="gain">${gain}</p>
+          </div>
+        </div>`).join('')}
+      </div>
+      <p class="ouvert-note"><b>Rien à réserver.</b> Le couloir ouvert est offert à toute personne inscrite à au moins un cours, et aux membres AI Builders Pro. Les sujets de chaque samedi sont annoncés la semaine d’avant, selon l’actualité.</p>`;
   }
   $('#couloir').addEventListener('change', (e) => {
     const c = e.target.value;

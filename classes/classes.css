@@ -217,3 +217,9 @@ details p { color: var(--doux); margin: .7rem 0 0; }
   .formulaire { padding: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .carte-cours label { transition: none; } .tourne { animation-duration: 3s; } }
+
+/* Couloir ouvert : des cartes sans case à cocher */
+.carte-ouverte .carte-corps { display: flex; flex-direction: column; gap: .6rem; height: 100%; background: var(--blanc); border: 1.5px dashed #A9C0F5; border-radius: var(--rayon); padding: 1.3rem; }
+.ouvert-note { margin: 1.4rem 0 0; padding: 1rem 1.2rem; border-radius: 12px; background: var(--bleu-clair); color: var(--nuit); }
+.grille-ouverte { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 620px) { .grille-ouverte { grid-template-columns: 1fr; } }
